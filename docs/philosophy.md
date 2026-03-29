@@ -32,3 +32,7 @@ Premature consensus destroys information. Keep disagreement visible until the su
 ## Evidence Over Theater
 
 If a comment cannot point to a mechanism, a user cost, an implementation risk, or a falsifiable claim, it should carry little weight in downstream decisions.
+
+## Fail Closed
+
+The harness should fail closed when evidence is missing. It should not fabricate consensus, user evidence, or synthetic proof just to make a summary sound complete.

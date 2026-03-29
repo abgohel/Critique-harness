@@ -9,7 +9,9 @@
     "protocol",
     "summary_generated_at",
     "key_findings",
-    "implementation_deltas"
+    "implementation_deltas",
+    "diversity_of_critique",
+    "implementation_usefulness"
   ],
   "properties": {
     "artifact_id": {
@@ -71,6 +73,50 @@
         }
       }
     },
+    "diversity_of_critique": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rating",
+        "summary"
+      ],
+      "properties": {
+        "rating": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "implementation_usefulness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rating",
+        "summary"
+      ],
+      "properties": {
+        "rating": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "implementation_deltas": {
       "type": "array",
       "items": {
@@ -83,7 +129,9 @@
           "rationale",
           "expected_upside",
           "tradeoffs",
-          "validation"
+          "validation",
+          "regression_risk",
+          "requires_human_review"
         ],
         "properties": {
           "delta_id": {
@@ -121,6 +169,17 @@
             "items": {
               "type": "string"
             }
+          },
+          "regression_risk": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "requires_human_review": {
+            "type": "boolean"
           },
           "source_finding_ids": {
             "type": "array",

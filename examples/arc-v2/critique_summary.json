@@ -33,6 +33,14 @@
       "evidence_refs": ["m3", "m5"]
     }
   ],
+  "diversity_of_critique": {
+    "rating": "high",
+    "summary": "The example keeps distinct technical, operator, and anti-gaming concerns separate instead of flattening them into one consensus story."
+  },
+  "implementation_usefulness": {
+    "rating": "high",
+    "summary": "The summary yields specific policy, evaluation, and change-control deltas that could be implemented directly."
+  },
   "implementation_deltas": [
     {
       "delta_id": "d1",
@@ -42,6 +50,8 @@
       "expected_upside": "Less route ambiguity, fewer downstream surprises, earlier failure detection.",
       "tradeoffs": ["More upfront spec authoring", "Additional policy maintenance burden"],
       "validation": ["Measure reduction in route mismatch incidents", "Audit whether forbidden stage families are entered"],
+      "regression_risk": "medium",
+      "requires_human_review": true,
       "source_finding_ids": ["f1"]
     },
     {
@@ -52,6 +62,8 @@
       "expected_upside": "Higher external validity and lower risk of reward hacking.",
       "tradeoffs": ["Harder eval curation", "More expensive benchmark maintenance"],
       "validation": ["Track score deltas on held-out cases separately", "Compare benchmark gains versus production-failure regression rate"],
+      "regression_risk": "high",
+      "requires_human_review": true,
       "source_finding_ids": ["f2"]
     },
     {
@@ -62,6 +74,8 @@
       "expected_upside": "Cleaner debugging and more honest optimization loops.",
       "tradeoffs": ["Slightly more complex optimizer bookkeeping"],
       "validation": ["Record mutated component for every optimization round", "Measure whether failure attribution improves triage speed"],
+      "regression_risk": "medium",
+      "requires_human_review": false,
       "source_finding_ids": ["f3"]
     },
     {
@@ -72,6 +86,8 @@
       "expected_upside": "Better trust, easier adoption, fewer silent regressions in production.",
       "tradeoffs": ["More artifact volume", "Need for stronger release discipline"],
       "validation": ["Track rollback frequency and mean time to recovery", "Survey operator trust in behavior changes"],
+      "regression_risk": "medium",
+      "requires_human_review": true,
       "source_finding_ids": ["f4"]
     }
   ]

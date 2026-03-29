@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/evals/critique_harness_scorecard.schema.json",
+  "title": "CritiqueHarnessScorecard",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_id",
+    "evaluated_at",
+    "critique_quality",
+    "diversity_of_critique",
+    "implementation_usefulness"
+  ],
+  "properties": {
+    "artifact_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "critique_quality": {
+      "$ref": "#/$defs/scored_judgment"
+    },
+    "diversity_of_critique": {
+      "$ref": "#/$defs/scored_judgment"
+    },
+    "implementation_usefulness": {
+      "$ref": "#/$defs/scored_judgment"
+    },
+    "anti_gaming_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "requires_human_review": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "$defs": {
+    "scored_judgment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rating",
+        "rationale"
+      ],
+      "properties": {
+        "rating": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "regression_risk": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    }
+  }
+}

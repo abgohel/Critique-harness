@@ -33,6 +33,14 @@
       "evidence_refs": ["m6", "m8"]
     }
   ],
+  "diversity_of_critique": {
+    "rating": "medium",
+    "summary": "The example preserves real differences in emphasis, but several personas still converge on the same core repo gaps and would need collapse checks in a real run."
+  },
+  "implementation_usefulness": {
+    "rating": "high",
+    "summary": "The retained findings map cleanly to concrete repo changes rather than stopping at rhetorical observations."
+  },
   "implementation_deltas": [
     {
       "delta_id": "d1",
@@ -42,6 +50,8 @@
       "expected_upside": "Makes the repo demonstrably useful and testable.",
       "tradeoffs": ["More implementation complexity", "Need to define execution/runtime assumptions"],
       "validation": ["Run an end-to-end example automatically", "Compare generated deltas against manual review expectations"],
+      "regression_risk": "medium",
+      "requires_human_review": true,
       "source_finding_ids": ["f1"]
     },
     {
@@ -52,6 +62,8 @@
       "expected_upside": "Reduces noise and keeps users focused on decisions, not generated chatter.",
       "tradeoffs": ["May make raw commentary feel less central"],
       "validation": ["Measure whether users can act from deltas without rereading the whole thread"],
+      "regression_risk": "low",
+      "requires_human_review": false,
       "source_finding_ids": ["f2"]
     },
     {
@@ -62,6 +74,8 @@
       "expected_upside": "Higher-quality critique diversity and less fake social simulation.",
       "tradeoffs": ["Need for extra evaluation logic"],
       "validation": ["Track repeated motif overlap across personas", "Flag near-duplicate critique clusters"],
+      "regression_risk": "medium",
+      "requires_human_review": true,
       "source_finding_ids": ["f3"]
     },
     {
@@ -72,6 +86,8 @@
       "expected_upside": "Enables genuine optimization of the critique harness itself.",
       "tradeoffs": ["Evaluator design will be nontrivial"],
       "validation": ["Score commentary outputs for diversity, specificity, and implementation leverage", "Compare optimized prompts against held-out examples"],
+      "regression_risk": "medium",
+      "requires_human_review": true,
       "source_finding_ids": ["f4"]
     }
   ]
