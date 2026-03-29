@@ -1,0 +1,78 @@
+{
+  "artifact_id": "arc-v2-concept-001",
+  "protocol": "reddit+hn+operator+skeptic",
+  "summary_generated_at": "2026-03-29T11:49:00Z",
+  "key_findings": [
+    {
+      "finding_id": "f1",
+      "title": "Policy-first routing is the most credible improvement",
+      "summary": "Commenters consistently saw explicit route/output/failure policy as the strongest systems upgrade over legacy stage-driven behavior.",
+      "confidence": "high",
+      "evidence_refs": ["m1", "m7"]
+    },
+    {
+      "finding_id": "f2",
+      "title": "Eval gaming is the main structural risk",
+      "summary": "Several reactions warned that locked evaluation can devolve into benchmark theater if held-out cases and real-failure anchors are weak.",
+      "confidence": "high",
+      "evidence_refs": ["m2", "m8"],
+      "disagreement": "Supportive reactions still believe locked evals are necessary, but only if tied to real failure distributions."
+    },
+    {
+      "finding_id": "f3",
+      "title": "The optimization target is a protocol bundle, not a single prompt",
+      "summary": "The concept becomes more accurate and more useful when it explicitly treats route policy, retrieval rules, and output schema as part of the mutable unit.",
+      "confidence": "high",
+      "evidence_refs": ["m4", "m6"]
+    },
+    {
+      "finding_id": "f4",
+      "title": "Operational value comes from versioning and rollback, not just philosophical cleanliness",
+      "summary": "Pragmatic operator reactions focused on change control, regression visibility, and rollback as the highest-value product outcomes.",
+      "confidence": "medium",
+      "evidence_refs": ["m3", "m5"]
+    }
+  ],
+  "implementation_deltas": [
+    {
+      "delta_id": "d1",
+      "priority": "p0",
+      "change": "Make route/output/failure policy a required first-class artifact for every run.",
+      "rationale": "This was the clearest perceived systems improvement and directly addresses stage drift.",
+      "expected_upside": "Less route ambiguity, fewer downstream surprises, earlier failure detection.",
+      "tradeoffs": ["More upfront spec authoring", "Additional policy maintenance burden"],
+      "validation": ["Measure reduction in route mismatch incidents", "Audit whether forbidden stage families are entered"],
+      "source_finding_ids": ["f1"]
+    },
+    {
+      "delta_id": "d2",
+      "priority": "p0",
+      "change": "Require held-out eval cases and production-failure provenance in the locked eval harness.",
+      "rationale": "Without this, the loop is vulnerable to benchmark theater and rubric overfitting.",
+      "expected_upside": "Higher external validity and lower risk of reward hacking.",
+      "tradeoffs": ["Harder eval curation", "More expensive benchmark maintenance"],
+      "validation": ["Track score deltas on held-out cases separately", "Compare benchmark gains versus production-failure regression rate"],
+      "source_finding_ids": ["f2"]
+    },
+    {
+      "delta_id": "d3",
+      "priority": "p1",
+      "change": "Rename the optimization unit to protocol bundle and require mutation attribution by component.",
+      "rationale": "This prevents misdiagnosing routing, retrieval, or schema failures as prompt-only issues.",
+      "expected_upside": "Cleaner debugging and more honest optimization loops.",
+      "tradeoffs": ["Slightly more complex optimizer bookkeeping"],
+      "validation": ["Record mutated component for every optimization round", "Measure whether failure attribution improves triage speed"],
+      "source_finding_ids": ["f3"]
+    },
+    {
+      "delta_id": "d4",
+      "priority": "p1",
+      "change": "Treat changelog, rollback, and regression visibility as core product requirements rather than optional ops extras.",
+      "rationale": "This is the most obvious operator-facing value proposition in the commentary set.",
+      "expected_upside": "Better trust, easier adoption, fewer silent regressions in production.",
+      "tradeoffs": ["More artifact volume", "Need for stronger release discipline"],
+      "validation": ["Track rollback frequency and mean time to recovery", "Survey operator trust in behavior changes"],
+      "source_finding_ids": ["f4"]
+    }
+  ]
+}
