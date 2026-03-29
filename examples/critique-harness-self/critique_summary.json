@@ -1,0 +1,78 @@
+{
+  "artifact_id": "critique-harness-self-001",
+  "protocol": "reddit+hn+operator+skeptic",
+  "summary_generated_at": "2026-03-29T14:41:00Z",
+  "key_findings": [
+    {
+      "finding_id": "f1",
+      "title": "The repo has the right artifact split, but not enough real execution yet",
+      "summary": "Commentary agreed that separating thread generation, distillation, and implementation deltas is the right design, but the repo still needs real runnable behavior to prove the protocol works.",
+      "confidence": "high",
+      "evidence_refs": ["m1", "m2"]
+    },
+    {
+      "finding_id": "f2",
+      "title": "The real product is delta extraction, not synthetic commentary",
+      "summary": "Multiple reactions emphasized that concise, prioritized implementation deltas are the durable value. The commentary thread is evidence, not the final deliverable.",
+      "confidence": "high",
+      "evidence_refs": ["m3", "m7"]
+    },
+    {
+      "finding_id": "f3",
+      "title": "Diversity collapse is a serious risk",
+      "summary": "If all personas converge on the same objections with superficial style differences, the harness becomes fake-diverse and less useful than a direct checklist.",
+      "confidence": "medium",
+      "evidence_refs": ["m4", "m5"],
+      "disagreement": "Some overlap is acceptable if it reflects real repeated concerns, but the system needs a way to distinguish consensus from collapse."
+    },
+    {
+      "finding_id": "f4",
+      "title": "The critique harness itself needs a locked evaluator",
+      "summary": "To inherit the Karpathy loop honestly, the repo needs explicit scoring for critique usefulness, diversity, and implementation leverage.",
+      "confidence": "high",
+      "evidence_refs": ["m6", "m8"]
+    }
+  ],
+  "implementation_deltas": [
+    {
+      "delta_id": "d1",
+      "priority": "p0",
+      "change": "Implement real runner behavior so the repo can execute generation → distillation → delta extraction end-to-end.",
+      "rationale": "Without runnable workflow, the repo remains a well-framed scaffold rather than an operational harness.",
+      "expected_upside": "Makes the repo demonstrably useful and testable.",
+      "tradeoffs": ["More implementation complexity", "Need to define execution/runtime assumptions"],
+      "validation": ["Run an end-to-end example automatically", "Compare generated deltas against manual review expectations"],
+      "source_finding_ids": ["f1"]
+    },
+    {
+      "delta_id": "d2",
+      "priority": "p0",
+      "change": "Make implementation deltas the primary artifact and keep commentary threads explicitly secondary.",
+      "rationale": "The thread is useful only insofar as it compresses into actionable changes.",
+      "expected_upside": "Reduces noise and keeps users focused on decisions, not generated chatter.",
+      "tradeoffs": ["May make raw commentary feel less central"],
+      "validation": ["Measure whether users can act from deltas without rereading the whole thread"],
+      "source_finding_ids": ["f2"]
+    },
+    {
+      "delta_id": "d3",
+      "priority": "p1",
+      "change": "Add diversity-collapse checks and disagreement modeling to the protocol/eval layer.",
+      "rationale": "The harness should distinguish real consensus from persona collapse.",
+      "expected_upside": "Higher-quality critique diversity and less fake social simulation.",
+      "tradeoffs": ["Need for extra evaluation logic"],
+      "validation": ["Track repeated motif overlap across personas", "Flag near-duplicate critique clusters"],
+      "source_finding_ids": ["f3"]
+    },
+    {
+      "delta_id": "d4",
+      "priority": "p1",
+      "change": "Create a locked evaluator for critique quality, usefulness, and anti-gaming behavior.",
+      "rationale": "A Karpathy-style optimization loop requires a stable score, not just output schemas.",
+      "expected_upside": "Enables genuine optimization of the critique harness itself.",
+      "tradeoffs": ["Evaluator design will be nontrivial"],
+      "validation": ["Score commentary outputs for diversity, specificity, and implementation leverage", "Compare optimized prompts against held-out examples"],
+      "source_finding_ids": ["f4"]
+    }
+  ]
+}
